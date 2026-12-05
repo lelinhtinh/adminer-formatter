@@ -38,7 +38,7 @@ jobs:
       - name: Zip extension
         if: steps.check_tag.outputs.exists == 'false'
         run: |
-          zip -r extension.zip . -x "*.git*" ".github/*"
+          zip -r extension.zip . -x "*.git*" ".github/*" ".agents/*" "AGENTS.md" "tests/*"
 
       - name: Create GitHub Release
         if: steps.check_tag.outputs.exists == 'false'

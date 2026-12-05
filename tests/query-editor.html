@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adminer Formatter Test</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+    #breadcrumb { color: #475569; }
+    label { display: block; font-weight: 600; }
+    textarea, pre { box-sizing: border-box; width: 100%; padding: .75rem; border: 1px solid #94a3b8; border-radius: .25rem; font: 15px/1.5 monospace; }
+    textarea { min-height: 9rem; }
+    pre { min-height: 3rem; background: #f8fafc; overflow: auto; }
+    button { padding: .4rem .8rem; cursor: pointer; }
+    mark { background: none; color: #1e40af; font-weight: bold; }
+  </style>
+  <script src="../libs/sql-formatter.min.js" defer></script>
+  <script src="../content-script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a id="h1" href="https://www.adminer.org/">Adminer</a>
+    <nav id="breadcrumb"><a>MySQL</a> › SQL command</nav>
+    <h1>SQL editor test</h1>
+    <p>Edit the sample query and click <strong>Format</strong> to see the result.</p>
+  </header>
+  <form id="form">
+    <input type="hidden" name="token" value="fixture">
+    <label for="query">SQL query</label>
+    <textarea id="query" class="sqlarea" name="query" spellcheck="false">select foo from bar where id=1;</textarea>
+    <p></p>
+    <h2>Formatted output</h2>
+    <pre class="jush-sql" aria-live="polite"></pre>
+  </form>
+  <script>
+    // Supply the highlighting hook that Adminer normally provides.
+    window.jush = {
+      highlight(_type, sql) {
+        const escaped = document.createElement('span');
+        escaped.textContent = sql;
+        return escaped.innerHTML.replace(/^\s*(SELECT|FROM|WHERE)\b/gm, '<mark>$&</mark>');
+      }
+    };
+  </script>
+</body>
+</html>
